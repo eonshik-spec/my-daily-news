@@ -75,6 +75,10 @@ function markTerms(text, terms){
   return html;
 }
 
+function mediaCredit(im){
+  const a=(url,label)=>/^https?:\/\//i.test(url||'') ? '<a target="_blank" rel="noopener noreferrer" href="'+esc(url)+'">'+esc(label)+'</a>' : esc(label);
+  return [esc(im.caption),a(im.link,im.credit||''),a(im.licenseUrl,im.license||'')].filter(Boolean).join(' · ');
+}
 function hero(p, title, kicker, big){
   const im = imgs(p)[0];
   const H = big ? 'h1' : 'h2';
@@ -82,13 +86,13 @@ function hero(p, title, kicker, big){
     ${im ? imgTag(im, "this.parentNode.classList.add('noimg');this.remove()") : ''}
     <div class="hero-art">${icon(p.id, 190)}</div>
     <div class="hero-txt"><span class="pill">${icon(p.id,15)} ${esc(kicker)}</span><${H}>${esc(title)}</${H}></div>
-    ${im && im.credit ? `<span class="credit">${esc(im.caption ? im.caption + ' · ' : '')}${esc(im.credit)}</span>` : ''}
+    ${im && im.credit ? `<span class="credit">${mediaCredit(im)}</span>` : ''}
   </div>`;
 }
 
 function photo(im){
   return `<figure class="photo zoomable">${imgTag(im, "this.closest('figure').remove()").replace('<img ', '<img onload="if(this.naturalWidth<760)this.classList.add(\'small\')" ')}
-    ${(im.caption||im.credit) ? `<figcaption>${esc(im.caption||'')}${im.credit?` <span>사진 ${esc(im.credit)}</span>`:''}</figcaption>` : ''}</figure>`;
+    ${(im.caption||im.credit) ? `<figcaption>${mediaCredit(im)}</figcaption>` : ''}</figure>`;
 }
 
 function dday(s){
@@ -125,7 +129,7 @@ function renderFront(){
   return `<article class="page front" style="--sec:${p.color}">
     ${hero(fp, D.headline||'', '오늘 꼭 알 것', true)}
     <div class="inner">
-      <div class="sumcards">${(D.summary||[]).map((s,i)=>`<div class="sc"><b>${i+1}</b><p>${esc(s)}</p></div>`).join('')}</div>
+      <h3 class="desk-label">오늘의 세 줄</h3><div class="sumcards">${(D.summary||[]).map((s,i)=>`<div class="sc"><b>${i+1}</b><p>${esc(s)}</p></div>`).join('')}</div>
       <h3 class="sh">${icon('front',20)} 오늘의 지면</h3>
       <div class="cards">${cards}</div>
       <div class="mini">${mini}</div>
