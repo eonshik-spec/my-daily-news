@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>나만의 신문</title><link rel="stylesheet" href="style.css"></head>
+<body data-mode="m">
+<header><div class="mast">나만의 신문</div>
+<div class="sub ui"><span id="dateline"></span><span>지난 호 <select id="archive"></select></span></div>
+<nav id="tabs" class="ui"></nav></header>
+<div class="wrap"><div id="main"></div>
+<div class="navbar ui"><button id="prev">←</button><div class="tool"><span id="pageno"></span><button class="fs" data-d="-1">가-</button><button class="fs" data-d="1">가+</button><button id="big">크게</button></div><button id="next">→</button></div></div>
+<div id="reader"><div id="reader-box"><button id="reader-close">×</button><div id="reader-body"></div></div></div>
+<script src="app.js"></script></body></html>

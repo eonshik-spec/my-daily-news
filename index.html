@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>나만의 신문 (PC)</title><link rel="stylesheet" href="style.css"></head>
+<body data-mode="pc">
+<header><div class="mast">나만의 신문</div>
+<div class="sub ui"><span id="dateline"></span><span>지난 호 <select id="archive"></select> · <a href="m.html">휴대폰용</a></span></div>
+<nav id="tabs" class="ui"></nav></header>
+<div class="wrap">
+  <div style="flex:1;min-width:0">
+    <div class="navbar ui"><button id="prev">← 이전 면</button>
+      <div class="tool"><span id="pageno"></span><button class="fs" data-d="-1">가-</button><button class="fs" data-d="1">가+</button><button id="big">크게 보기</button></div>
+      <button id="next">다음 면 →</button></div>
+    <div id="main"></div>
+  </div>
+  <aside id="dict"><div class="dh">전자사전</div><input id="dict-search" placeholder="모르는 말 입력 후 Enter"><div id="dict-body"></div></aside>
+</div>
+<div id="reader"><div id="reader-box"><button id="reader-close" title="닫기 (Esc)">×</button><div id="reader-body"></div></div></div>
+<script src="app.js"></script></body></html>
