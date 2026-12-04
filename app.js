@@ -10,6 +10,7 @@ const ICON = {
   fitness:'<path d="M6 6v12M18 6v12M3 9v6M21 9v6M6 12h12"/>',
   politics:'<path d="M3 21h18"/><path d="M4 10h16"/><path d="M12 3l9 5H3z"/><path d="M6 10v8M10 10v8M14 10v8M18 10v8"/>',
   life:'<path d="M3 7h15a3 3 0 0 1 3 3v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M3 7l12-4v4"/><circle cx="16.5" cy="14" r="1.5"/>',
+  health:'<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21.2l8.8-8.8a5.5 5.5 0 0 0 0-7.8z"/><path d="M3.5 12h4l2-3 3 6 2-3h6"/>',
   glossary:'<path d="M4 4h6a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4z"/><path d="M20 4h-6a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h7z"/>',
   schedule:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
   front:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10M7 12h10M7 16h6"/>',
@@ -18,9 +19,10 @@ const ICON = {
   vs:'<path d="M4 6h7M4 12h7M4 18h7M13 6h7M13 12h7M13 18h7"/>',
   link:'<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>'
 };
-const COLOR = {front:'#b8913a', economy:'#2563eb', business:'#059669', fitness:'#ea580c', politics:'#7c3aed', life:'#0891b2', glossary:'#b45309', schedule:'#475569'};
+const COLOR = {front:'#b8913a', economy:'#2563eb', business:'#059669', fitness:'#ea580c', health:'#db2777', politics:'#7c3aed', life:'#0891b2', glossary:'#b45309', schedule:'#475569'};
 const PALETTE = ['#2563eb','#059669','#ea580c','#7c3aed','#0891b2','#db2777'];
-const icon = (name, size=22) => `<svg class="ic" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICON[name] || ICON.front}</svg>`;
+const icon = (name, size=22) => `<svg class="ic" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICON[name] || ICON[baseId(name)] || ICON.front}</svg>`;
+const baseId = id => String(id||'').replace(/-\d+$/,'');
 const imgs = p => (p && (p.images || (p.image ? [p.image] : []))) || [];
 const imgTag = (im, fail) => `<img src="${esc(im.src)}" alt="${esc(im.caption||'')}" loading="lazy" referrerpolicy="no-referrer" onerror="${fail}">`;
 
@@ -48,7 +50,7 @@ function build(){
   pages = [{id:'front', section:'1면', front:true}].concat(D.pages || []);
   if (D.glossary && D.glossary.length) pages.push({id:'glossary', section:'용어', title:'오늘 기사에 나온 말', glossaryPage:true});
   if (D.schedule && D.schedule.length) pages.push({id:'schedule', section:'일정', title:'앞으로 2주 일정', schedulePage:true});
-  pages.forEach((p,i) => p.color = p.color || COLOR[p.id] || PALETTE[i % PALETTE.length]);
+  pages.forEach((p,i) => p.color = p.color || COLOR[p.id] || COLOR[String(p.id).replace(/-\d+$/,'')] || PALETTE[i % PALETTE.length]);
   termMap = {};
   (D.pages||[]).forEach(p => (p.terms||[]).forEach(t => { if(t.w) termMap[t.w] = t; }));
   (D.glossary||[]).forEach(t => { if(t.w && !termMap[t.w]) termMap[t.w] = t; });
